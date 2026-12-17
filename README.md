@@ -1,7 +1,15 @@
-# Round-1-hackverse
 # Finsight AI
 
 ### Multi-Agent Autonomous Financial Intelligence for Retail Investors
+
+> **Project status:** a four-person hackathon prototype (HackVerse Round 1). Most of this README describes the intended design. What the code implements today:
+>
+> - **Backend (FastAPI):** four agents (technical, sentiment, fundamental, portfolio) that apply fixed rules to bundled demo JSON data in `data/`. An orchestrator runs them concurrently with `asyncio.gather`, so one agent failing does not stop the others. A rule-based synthesis step combines them with fixed weights and lowers confidence when data is missing or agents disagree.
+> - **Document retrieval:** keyword matching over a small demo document set. No embeddings, vector database or language model is used.
+> - **Frontend (React, TypeScript):** runs on bundled mock data and does not call the backend.
+> - **Tests:** unit tests for the market, retrieval and portfolio agents in `tests/`.
+>
+> Live market data, LLM reasoning, embedding-based retrieval and the evaluation metrics described below are **not implemented**. Nothing here is financial advice.
 
 > **From market data to explainable financial intelligence — in seconds.**
 
